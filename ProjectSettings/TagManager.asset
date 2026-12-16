@@ -5,6 +5,11 @@ TagManager:
   serializedVersion: 3
   tags:
   - MovingPlatform
+  - Checkpoint
+  - Hazard
+  - EnergyCrystal
+  - ShadowZone
+  - Enemy
   layers:
   - Default
   - TransparentFX
