@@ -2,7 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
-
+[RequireComponent(typeof(NavMeshAgent))]
+[RequireComponent(typeof(EnemySensors))]
 public class EnemyAI : MonoBehaviour
 {
     public enum EnemyState
@@ -32,6 +33,8 @@ public class EnemyAI : MonoBehaviour
 
     [Header("Stun & Communication Settings")]
     public float stunDuration = 3f;
+    public float stunCooldown = 5f;
+    private float nextAllowedStunTime = 0f;
     public float communicationRange = 12f;
     public float commReactionTime = 0.6f;
 
@@ -109,7 +112,8 @@ public class EnemyAI : MonoBehaviour
                 agent.speed = patrolSpeed;
                 SetVisorColor(Color.green);
                 if (waypoints != null && waypoints.Length > 0)
-                    agent.SetDestination(waypoints[currentWaypointIndex].position);
+                    if (waypoints[currentWaypointIndex] != null && agent.isOnNavMesh)
+                        agent.SetDestination(waypoints[currentWaypointIndex].position);
                 break;
 
             case EnemyState.Alert:
@@ -156,7 +160,9 @@ public class EnemyAI : MonoBehaviour
             {
                 stateTimer = 0f;
                 currentWaypointIndex = (currentWaypointIndex + 1) % waypoints.Length;
-                agent.SetDestination(waypoints[currentWaypointIndex].position);
+
+                if (waypoints[currentWaypointIndex] != null && agent.isOnNavMesh)
+                    agent.SetDestination(waypoints[currentWaypointIndex].position);
             }
         }
     }
@@ -232,8 +238,10 @@ public class EnemyAI : MonoBehaviour
 
     public void OnFlared()
     {
-        if (hasCaughtPlayer)
+        if (hasCaughtPlayer || Time.time < nextAllowedStunTime)
             return;
+
+        nextAllowedStunTime = Time.time + stunDuration + stunCooldown;
 
         Debug.Log($"{name} stunned by Flare!");
         ChangeState(EnemyState.Stunned);
@@ -295,8 +303,7 @@ public class EnemyAI : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        // لو العدو معمى من الـ Flare ميقدرش يمسك اللاعب
-        if (hasCaughtPlayer || currentState == EnemyState.Stunned)
+                if (hasCaughtPlayer || currentState == EnemyState.Stunned)
             return;
 
         if (other.CompareTag("Player"))

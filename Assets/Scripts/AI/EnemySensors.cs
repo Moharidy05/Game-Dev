@@ -106,7 +106,7 @@ public class EnemySensors : MonoBehaviour
 
     void HandlePlayerJump()
     {
-        if (playerTransform == null || enemyAI == null)
+        if (!isActiveAndEnabled || playerTransform == null || enemyAI == null)
             return;
 
         float distance = Vector3.Distance(transform.position, playerTransform.position);
@@ -119,7 +119,7 @@ public class EnemySensors : MonoBehaviour
 
     void HandlePlayerFlare()
     {
-        if (playerTransform == null || enemyAI == null)
+        if (!isActiveAndEnabled || playerTransform == null || enemyAI == null)
             return;
 
         Vector3 eyePos = transform.position + Vector3.up * eyeHeight;
