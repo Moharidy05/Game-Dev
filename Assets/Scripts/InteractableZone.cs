@@ -27,7 +27,7 @@ public class InteractableZone : MonoBehaviour
 
     public void SetPlayerInRange(bool inRange)
     {
-        if (isUsed && oneTimeUse) return;
+        if (inRange && isUsed && oneTimeUse) return;
 
         if (inRange)
         {
@@ -46,6 +46,7 @@ public class InteractableZone : MonoBehaviour
         if (oneTimeUse)
         {
             isUsed = true;
+            onPlayerExitZone?.Invoke();
         }
 
         onInteracted?.Invoke();
