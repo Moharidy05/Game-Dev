@@ -137,7 +137,7 @@ public class PlayerController : MonoBehaviour
         Vector3 desiredPosition = pivotPoint - (rotation * Vector3.forward * cameraDistance);
 
         //3lshan el camera ma t3mlsh clipping m3 el walls aw el objects
-        if (Physics.Linecast(pivotPoint, desiredPosition, out RaycastHit hit))
+        if (Physics.Linecast(pivotPoint, desiredPosition, out RaycastHit hit, ~0, QueryTriggerInteraction.Ignore))
         {
             cameraTransform.position = hit.point + hit.normal * 0.2f;
         }
