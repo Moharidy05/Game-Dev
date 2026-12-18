@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Last Spark — Fall 2026 Game Project Documentation</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 16mm 18mm 16mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      color: #1e2430;
+      background: #ffffff;
+      line-height: 1.58;
+      font-size: 10.5pt;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 20px 28px;
+    }
+
+    @media print {
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .page-break {
+        page-break-before: always;
+      }
+      .avoid-break {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+
+    /* Header Banner */
+    .doc-header {
+      background: linear-gradient(135deg, #121620 0%, #1d2436 100%);
+      color: #f4f6fa;
+      padding: 24px 28px;
+      border-radius: 8px;
+      border-bottom: 4px solid #e09f3e;
+      margin-bottom: 20px;
+    }
+
+    .doc-kicker {
+      font-size: 8.5pt;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #ffb84d;
+      font-weight: 700;
+      margin: 0 0 6px 0;
+    }
+
+    .doc-title {
+      font-size: 24pt;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      margin: 0 0 6px 0;
+      color: #ffffff;
+    }
+
+    .doc-subtitle {
+      font-size: 10.5pt;
+      color: #cbd5e1;
+      margin: 0;
+    }
+
+    /* Metadata & Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px 0;
+      font-size: 9.5pt;
+    }
+
+    th, td {
+      border: 1px solid #d7dde8;
+      padding: 7px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #121620;
+      color: #ffb84d;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    h2 {
+      font-size: 14pt;
+      color: #121620;
+      border-left: 4px solid #e09f3e;
+      padding-left: 10px;
+      margin: 22px 0 10px 0;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      font-size: 11pt;
+      color: #262e42;
+      margin: 14px 0 6px 0;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 10px 0;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 6px 0 12px 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    code {
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 9pt;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 3px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .callout {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #e09f3e;
+      padding: 10px 14px;
+      border-radius: 4px;
+      margin: 12px 0 16px 0;
+      font-size: 9.5pt;
+    }
+
+    /* Screenshot Grid */
+    .shot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 10px 0 18px 0;
+    }
+
+    .shot-card {
+      border: 1px solid #d7dde8;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #ffffff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .shot-media {
+      position: relative;
+      background: #121620;
+      height: 155px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .shot-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .shot-placeholder {
+      padding: 14px;
+      text-align: center;
+      color: #cbd5e1;
+      font-size: 8.5pt;
+      display: none;
+    }
+
+    .shot-media.missing img {
+      display: none;
+    }
+
+    .shot-media.missing .shot-placeholder {
+      display: block;
+    }
+
+    .shot-placeholder strong {
+      display: block;
+      color: #ffb84d;
+      margin-bottom: 4px;
+      font-size: 9pt;
+    }
+
+    .shot-placeholder code {
+      font-size: 7.8pt;
+      background: #1e293b;
+      color: #e2e8f0;
+      border-color: #334155;
+      word-break: break-all;
+      overflow-wrap: anywhere;
+      white-space: normal;
+      display: inline-block;
+      max-width: 100%;
+    }
+
+    .shot-caption {
+      padding: 8px 10px;
+      font-size: 8.8pt;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .shot-caption strong {
+      display: block;
+      color: #121620;
+      margin-bottom: 2px;
+      font-size: 9.2pt;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 8.5pt;
+      font-weight: 700;
+      background: #262e42;
+      color: #ffb84d;
+    }
+
+    .swatch {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      vertical-align: middle;
+      margin-right: 4px;
+      border: 1px solid #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header class="doc-header">
+      <p class="doc-kicker">Game Design &amp; Development — Fall 2026 | Project Documentation</p>
+      <h1 class="doc-title">LAST SPARK</h1>
+      <p class="doc-subtitle">A 3D Stealth &amp; Resource-Management Puzzle Platformer Built Around the Theme <strong>&ldquo;Less Is More&rdquo;</strong></p>
+    </header>
+
+    <table class="avoid-break">
+      <thead>
+        <tr>
+          <th style="width: 24%;">Project Attribute</th>
+          <th style="width: 76%;">Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Game Title</strong></td>
+          <td><strong>Last Spark</strong> (Product Name: <code>LastSpark</code>)</td>
+        </tr>
+        <tr>
+          <td><strong>Theme</strong></td>
+          <td><em>&ldquo;Less Is More&rdquo;</em> — Less Light = More Stealth; Fewer Actions = More Escape Energy</td>
+        </tr>
+        <tr>
+          <td><strong>Engine &amp; Pipeline</strong></td>
+          <td>Unity 6 (<code>6000.6.9f1</code>), Built-in Render Pipeline, C#, Active Input Handling: Both</td>
+        </tr>
+        <tr>
+          <td><strong>Build Scenes</strong></td>
+          <td><code>0: MainMenu.unity</code> &rarr; <code>1: MainLevel.unity</code> (3 interconnected zones)</td>
+        </tr>
+        <tr>
+          <td><strong>Target Platform</strong></td>
+          <td>Windows PC (Standalone Executable <code>.exe</code>)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="avoid-break">
+      <thead>
+        <tr>
+          <th style="width: 28%;">Team Member</th>
+          <th style="width: 72%;">Role &amp; Implemented Systems</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><em>[Team Member 1]</em></td>
+          <td>Player Controller, Orbit Camera, Collision &amp; Interaction Zones (<code>PlayerController.cs</code>, <code>PlayerCollisionHandler.cs</code>, <code>InteractableZone.cs</code>)</td>
+        </tr>
+        <tr>
+          <td><em>[Team Member 2]</em></td>
+          <td>Enemy AI FSM, Multi-Modal Sensors &amp; Energy Manager (<code>EnemyAI.cs</code>, <code>EnemySensors.cs</code>, <code>GameManager.cs</code>)</td>
+        </tr>
+        <tr>
+          <td><em>[Team Member 3]</em></td>
+          <td>Main Menu, Minimalist HUD Prefab &amp; Game State Overlays (<code>MainMenuManager.cs</code>, <code>UIManager.cs</code>, <code>GameUICanvas.prefab</code>)</td>
+        </tr>
+        <tr>
+          <td><em>[Team Member 4]</em></td>
+          <td>Atmospheric Lighting, Keyframe Animators &amp; World Motion (<code>LanternLight.cs</code>, <code>Rotate.cs</code>, <code>WayPointFollower.cs</code>, Gate/Lift Animators)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>1. Project Description</h2>
+    <p>
+      <strong>Last Spark</strong> is a third-person stealth and resource-management puzzle platformer in which the player controls a lone explorer carrying a single energy-powered lantern. Trapped deep inside a dark, mechanical subterranean vault, the player must navigate three interconnected chambers&mdash;the <strong>Outer Crypt</strong>, the <strong>Gearworks</strong>, and the <strong>Core Sanctum</strong>&mdash;to power the final Exit Lift and escape with their remaining spark intact. Every meaningful action draws from the exact same finite <strong>Lantern Energy</strong> pool: jumping across gaps, unleashing an emergency flare pulse, and unlocking sealed gates all consume the energy needed to survive.
+    </p>
+    <p>
+      With no weapons or combat abilities, survival depends on restraint, observation, and timing rather than brute force. In the <strong>Outer Crypt</strong>, the player learns to read Sentinel sightlines and unlock the first sealed gate; in the <strong>Gearworks</strong>, they traverse rotating gears and moving pistons suspended over a lethal abyss while evading patrolling Sentinels; and in the <strong>Core Sanctum</strong>, they must preserve at least 30% energy to power the <strong>Exit Lift</strong> and ascend to safety. Holding <strong>Shift</strong> dims the lantern&mdash;reducing both illumination range and movement speed in exchange for a <strong>60% reduction</strong> in enemy detection distance&mdash;while glowing cyan <strong>Energy Crystals</strong> placed along the route restore lost power.
+    </p>
+    <p>
+      Styled in deep midnight navy and warm amber gold, <strong>Last Spark</strong> evokes claustrophobic tension, quiet vulnerability, and calculated relief. Dim ambient moonlight leaves the vault shrouded in darkness, forcing the player into an ongoing dilemma between seeing clearly at the risk of exposure or embracing shadow to slip past mechanical and mutated Sentinels unnoticed. Every flicker of light and every percentage point of energy becomes a deliberate survival decision.
+    </p>
+
+    <h2>2. Theme Integration &mdash; &ldquo;Less Is More&rdquo;</h2>
+    <ul>
+      <li><strong>Less Light = More Stealth:</strong> A bright lantern makes platforming comfortable but reveals the player to Sentinels up to <code>12 m</code> away. Holding <code>Shift</code> dims <code>PlayerLantern</code> (Range <code>10 &rarr; 4.5</code>, Intensity <code>3 &rarr; 0.8</code>), sacrificing clarity and speed to cut enemy sight range by <strong>60%</strong> (<code>VisibilityMultiplier = 0.4</code>).</li>
+      <li><strong>Fewer Actions = More Escape Power:</strong> One unified <strong>Lantern Energy</strong> meter (<code>0&ndash;100%</code>) governs jumping (<code>5</code>), emergency flares (<code>20</code>), and gate/lift consoles (<code>15</code>&ndash;<code>30</code>). Avoiding unnecessary jumps and flares preserves the <code>30</code> energy needed to activate the final Exit Lift.</li>
+      <li><strong>Minimalist HUD &amp; Focused World:</strong> Only a single gold energy bar is visible during exploration; the <code>[E]</code> prompt stays hidden until stepping beside a console. With fog disabled and global directional light dimmed (<code>0.4</code>), color-coded local lights guide navigation cleanly without minimaps or screen clutter.</li>
+    </ul>
+
+    <div class="page-break"></div>
+
+    <h2>3. Screenshots</h2>
+    <div class="callout">
+      <strong>Submission Note:</strong> Capture 6 in-game screenshots in Unity Play Mode (or the built <code>.exe</code>) and save them inside <code>Documentation/Screenshots/</code> with the filenames shown below, then re-export this page to PDF.
+    </div>
+
+    <h3>3.1 The Environment</h3>
+    <div class="shot-grid">
+      <div class="shot-card">
+        <div class="shot-media">
+          <img src="Screenshots/01_MainMenu.png" alt="Main Menu and Controls" onerror="this.parentElement.classList.add('missing')" />
+          <div class="shot-placeholder">
+            <strong>Placeholder: 01_MainMenu.png</strong>
+            Save screenshot to:<br /><code>Documentation/Screenshots/01_MainMenu.png</code>
+          </div>
+        </div>
+        <div class="shot-caption">
+          <strong>Figure 1 &mdash; Main Menu &amp; Controls Panel</strong>
+          <code>MainMenu.unity</code> displaying the dark-navy and lantern-gold menu with energy costs for each action.
+        </div>
+      </div>
+
+      <div class="shot-card">
+        <div class="shot-media">
+          <img src="Screenshots/02_Gearworks_Environment.png" alt="Zone 2 Gearworks" onerror="this.parentElement.classList.add('missing')" />
+          <div class="shot-placeholder">
+            <strong>Placeholder: 02_Gearworks_Environment.png</strong>
+            Save screenshot to:<br /><code>Documentation/Screenshots/02_Gearworks_Environment.png</code>
+          </div>
+        </div>
+        <div class="shot-caption">
+          <strong>Figure 2 &mdash; Zone 2: The Gearworks</strong>
+          Rotating gears (<code>Rotate.cs</code>), reciprocating pistons (<code>WayPointFollower</code>), vent spotlights, and the lethal pit below.
+        </div>
+      </div>
+    </div>
+
+    <h3>3.2 Characters &amp; Animated Objects</h3>
+    <div class="shot-grid">
+      <div class="shot-card">
+        <div class="shot-media">
+          <img src="Screenshots/03_Player_Lantern_Crystal.png" alt="Player Lantern and Crystal" onerror="this.parentElement.classList.add('missing')" />
+          <div class="shot-placeholder">
+            <strong>Placeholder: 03_Player_Lantern_Crystal.png</strong>
+            Save screenshot to:<br /><code>Documentation/Screenshots/03_Player_Lantern_Crystal.png</code>
+          </div>
+        </div>
+        <div class="shot-caption">
+          <strong>Figure 3 &mdash; Player Character &amp; Energy Crystal</strong>
+          Animated explorer (<code>PlayerAnimator</code>) lit by <code>PlayerLantern</code> beside a rotating cyan Energy Crystal.
+        </div>
+      </div>
+
+      <div class="shot-card">
+        <div class="shot-media">
+          <img src="Screenshots/04_Enemy_Sentinel_Gate.png" alt="Enemy Sentinel and Gate" onerror="this.parentElement.classList.add('missing')" />
+          <div class="shot-placeholder">
+            <strong>Placeholder: 04_Enemy_Sentinel_Gate.png</strong>
+            Save screenshot to:<br /><code>Documentation/Screenshots/04_Enemy_Sentinel_Gate.png</code>
+          </div>
+        </div>
+        <div class="shot-caption">
+          <strong>Figure 4 &mdash; Enemy Sentinel AI &amp; Energy Gate</strong>
+          <code>Enemy_Sentinel</code> (5-state FSM + <code>EnemyAnimator</code>) guarding the corridor near <code>Z1_EnergyGate</code>.
+        </div>
+      </div>
+    </div>
+
+    <h3>3.3 Important Gameplay Moments</h3>
+    <div class="shot-grid">
+      <div class="shot-card">
+        <div class="shot-media">
+          <img src="Screenshots/05_Stealth_And_Flare.png" alt="Stealth Dimming and Flare Pulse" onerror="this.parentElement.classList.add('missing')" />
+          <div class="shot-placeholder">
+            <strong>Placeholder: 05_Stealth_And_Flare.png</strong>
+            Save screenshot to:<br /><code>Documentation/Screenshots/05_Stealth_And_Flare.png</code>
+          </div>
+        </div>
+        <div class="shot-caption">
+          <strong>Figure 5 &mdash; Stealth Mode &amp; Flare Pulse</strong>
+          Dimming the lantern with <code>Shift</code> (-60% detection) or stunning nearby Sentinels for <code>3 s</code> using <code>F</code>.
+        </div>
+      </div>
+
+      <div class="shot-card">
+        <div class="shot-media">
+          <img src="Screenshots/06_ExitLift_WinLose.png" alt="Exit Lift and End Screen" onerror="this.parentElement.classList.add('missing')" />
+          <div class="shot-placeholder">
+            <strong>Placeholder: 06_ExitLift_WinLose.png</strong>
+            Save screenshot to:<br /><code>Documentation/Screenshots/06_ExitLift_WinLose.png</code>
+          </div>
+        </div>
+        <div class="shot-caption">
+          <strong>Figure 6 &mdash; Exit Lift &amp; Victory Overlay</strong>
+          Activating <code>Z3_ExitLiftConsole</code> (<code>30</code> energy) to ascend into <code>Z3_WinZone</code> and trigger <code>ESCAPED THE VAULT</code>.
+        </div>
+      </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <h2>4. User Manual</h2>
+
+    <h3>4.1 Launching &amp; Menu Navigation</h3>
+    <ol>
+      <li>Launch <code>LastSpark.exe</code> (or open <code>Assets/_Scenes/MainMenu.unity</code> in Unity <code>6000.6.9f1</code> and press <strong>Play</strong>).</li>
+      <li>Select <strong>PLAY</strong> to enter the level, <strong>CONTROLS</strong> to view key bindings and energy costs, or <strong>QUIT</strong> to exit.</li>
+    </ol>
+
+    <h3>4.2 Controls &amp; Energy Costs</h3>
+    <table class="avoid-break">
+      <thead>
+        <tr>
+          <th style="width: 18%;">Input</th>
+          <th style="width: 22%;">Action</th>
+          <th style="width: 14%;">Energy Cost</th>
+          <th style="width: 46%;">Gameplay Effect</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge">W A S D</span></td>
+          <td>Move</td>
+          <td><code>0</code></td>
+          <td>Camera-relative locomotion (<code>5.5</code> walk speed).</td>
+        </tr>
+        <tr>
+          <td><span class="badge">Mouse</span></td>
+          <td>Orbit Camera</td>
+          <td><code>0</code></td>
+          <td>Third-person orbit with automatic wall anti-clipping (<code>Physics.Linecast</code>).</td>
+        </tr>
+        <tr>
+          <td><span class="badge">Space</span></td>
+          <td>Jump</td>
+          <td><strong><code>5</code></strong></td>
+          <td>Clears gaps and pistons; generates landing noise heard by Sentinels within <code>8 m</code>.</td>
+        </tr>
+        <tr>
+          <td><span class="badge">Left / Right Shift</span></td>
+          <td>Dim Lantern (Stealth)</td>
+          <td><code>0</code></td>
+          <td>Hold to crouch-walk (<code>2.8</code> speed), dim lantern light, and cut Sentinel sight range by <strong>60%</strong>.</td>
+        </tr>
+        <tr>
+          <td><span class="badge">E</span></td>
+          <td>Interact</td>
+          <td><strong><code>15</code>&ndash;<code>30</code></strong></td>
+          <td>Unlocks Zone 1 &amp; 2 gates (<code>15</code> Energy each) and activates the Zone 3 Exit Lift (<code>30</code> Energy).</td>
+        </tr>
+        <tr>
+          <td><span class="badge">F</span></td>
+          <td>Emergency Flare</td>
+          <td><strong><code>20</code></strong></td>
+          <td><code>1.5 s</code> high-intensity light burst (<code>Range 18</code>) that stuns Sentinels within <code>10 m</code> (LOS) for <code>3 s</code> (<code>5 s</code> cooldown).</td>
+        </tr>
+        <tr>
+          <td><span class="badge">ESC</span></td>
+          <td>Pause / Resume</td>
+          <td><code>0</code></td>
+          <td>Opens Pause Menu with <strong>Resume</strong>, <strong>Restart</strong>, and <strong>Main Menu</strong> options.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>4.3 HUD &amp; Visual Lighting Guide</h3>
+    <ul>
+      <li><strong>Top-Left Lantern Energy Bar:</strong> Displays remaining energy (<code>100%</code> down to <code>0%</code>). Reaching <code>0%</code> triggers immediate defeat.</li>
+      <li><strong>Bottom-Center Prompt:</strong> Appears only near consoles, displaying the exact button and energy cost (e.g., <code>[E] Unlock Gate (15 Energy)</code>).</li>
+      <li><strong>Color-Coded World Lights:</strong>
+        <span class="swatch" style="background:#FFE0A3;"></span><strong>Warm Gold</strong> = Player Lantern &nbsp;|&nbsp;
+        <span class="swatch" style="background:#00E5FF;"></span><strong>Cyan</strong> = Energy Crystals (<code>+20%</code>) &nbsp;|&nbsp;
+        <span class="swatch" style="background:#FFB300;"></span><strong>Amber</strong> = Consoles &nbsp;|&nbsp;
+        <span class="swatch" style="background:#DCEEFF;"></span><strong>Cool White-Blue</strong> = Overhead Vent Landmarks.
+      </li>
+    </ul>
+
+    <h3>4.4 Win &amp; Lose Conditions</h3>
+    <ul>
+      <li><strong>Victory (<code>ESCAPED THE VAULT</code>):</strong> Unlock Zones 1 and 2, activate <code>Z3_ExitLiftConsole</code> (<code>30</code> energy), and ride <code>Z3_ExitLift</code> into <code>Z3_WinZone</code>. Your Remaining Energy % is displayed on the win screen.</li>
+      <li><strong>Defeat (<code>LIGHT EXTINGUISHED</code>):</strong> Occurs if Lantern Energy hits <code>0%</code>, a Sentinel catches you, or you fall into the Zone 2 pit (<code>Z2_LethalFallZone</code>).</li>
+    </ul>
+
+    <h2>5. Innovation &amp; Creativity</h2>
+    <p>
+      <strong>What Makes <em>Last Spark</em> Distinct:</strong> Most stealth games separate movement stamina, defensive tools, and level progression into independent systems. <strong>Last Spark</strong> unifies illumination, stealth, jumping, crowd-control flares, and door/lift unlocking into a single shared <strong>Lantern Energy</strong> currency. Every tactical choice carries a lasting strategic consequence across the entire vault.
+    </p>
+    <p>
+      <strong>Inspirations:</strong> The project draws atmospheric inspiration from <em>Little Nightmares</em> and <em>INSIDE</em> (minimalist HUD, oppressive industrial scale, vulnerability against larger threats) alongside the light-versus-stealth tension of <em>Amnesia: The Dark Descent</em> and <em>Thief</em>.
+    </p>
+    <ul>
+      <li><strong>Inverse Light-to-Stealth Coupling:</strong> Holding <code>Shift</code> simultaneously interpolates <code>LanternLight</code> range/intensity and updates <code>PlayerController.VisibilityMultiplier</code> (<code>0.4</code>), which <code>EnemySensors</code> feeds directly into its sight-cone distance calculation.</li>
+      <li><strong>Multi-Modal Sensory FSM AI:</strong> Sentinels combine a 5-state FSM (<code>Patrol</code>, <code>Alert</code>, <code>Chase</code>, <code>Investigate</code>, <code>Stunned</code>) on a baked <code>NavMeshSurface</code> with raycast-occluded vision cones, jump-noise hearing (<code>8 m</code>), flare line-of-sight stuns (<code>10 m</code>), and inter-guard radio alerts (<code>12 m</code> radius, <code>0.6 s</code> reaction delay).</li>
+      <li><strong>Decoupled Event-Driven Architecture:</strong> Gameplay, AI, and UI communicate through C# events (<code>OnJumpExecuted</code>, <code>OnFlarePressed</code>, <code>OnInteractPressed</code>, <code>OnEnergyCrystalCollected</code>, <code>OnPlayerCaughtByEnemy</code>, <code>OnLevelGoalReached</code>), keeping <code>GameUICanvas.prefab</code> cleanly isolated from scene logic.</li>
+    </ul>
+
+    <h2>6. Requirements Implementation Matrix</h2>
+    <table class="avoid-break">
+      <thead>
+        <tr>
+          <th style="width: 24%;">Course Requirement</th>
+          <th style="width: 76%;">Implemented Components in <em>Last Spark</em></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Scene Building</strong></td>
+          <td><code>MainMenu.unity</code> + 3-zone <code>MainLevel.unity</code> (<code>Zone1_OuterCrypt</code>, <code>Zone2_Gearworks</code>, <code>Zone3_CoreSanctum</code>; <code>437</code> GameObjects).</td>
+        </tr>
+        <tr>
+          <td><strong>User Interface (UI)</strong></td>
+          <td><code>MainMenuManager.cs</code> (Menu &amp; Controls) + <code>GameUICanvas.prefab</code> / <code>UIManager.cs</code> (Energy Slider, <code>[E]</code> Prompt, Pause, Win &amp; Lose panels).</td>
+        </tr>
+        <tr>
+          <td><strong>Input Handling</strong></td>
+          <td><code>PlayerController.cs</code> &amp; <code>UIManager.cs</code>: <code>WASD</code>, <code>Mouse</code> orbit, <code>Space</code> jump, <code>Shift</code> stealth dim, <code>E</code> interact, <code>F</code> flare, <code>ESC</code> pause.</td>
+        </tr>
+        <tr>
+          <td><strong>Collision Detection</strong></td>
+          <td><code>CharacterController</code> + <code>PlayerCollisionHandler.cs</code> (<code>MovingPlatform</code> tracking, <code>InteractableZone</code>, <code>KillZoneTrigger</code>, <code>WinZoneTrigger</code>, <code>Enemy</code>, <code>ShadowZone</code>, <code>EnergyCrystal</code>) + camera <code>Physics.Linecast</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Lighting</strong></td>
+          <td><code>15</code> lights in <code>MainLevel.unity</code>: dim cool Directional Light (<code>#C8DCF0</code>), dynamic <code>PlayerLantern</code>, <code>5</code> cyan Crystal lights, <code>3</code> amber Console lights, <code>5</code> overhead Spot Lights.</td>
+        </tr>
+        <tr>
+          <td><strong>Animation</strong></td>
+          <td><code>PlayerAnimator</code> (<code>4</code> states), <code>EnemyAnimator</code> (<code>4</code> states), <code>3</code> keyframe gate/lift Animator controllers (<code>6</code> clips), <code>Rotate.cs</code> (<code>8</code> gears + <code>5</code> crystals), <code>WayPointFollower.cs</code> (<code>2</code> pistons).</td>
+        </tr>
+        <tr>
+          <td><strong>Artificial Intelligence (AI)</strong></td>
+          <td><code>EnemyAI.cs</code> (5-state FSM + guard alert sharing) + <code>EnemySensors.cs</code> (vision cone + raycast LOS + hearing + flare stun) + <code>NavMeshAgent</code> on baked <code>NavMeshSurface</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Theme (&ldquo;Less Is More&rdquo;)</strong></td>
+          <td>Single shared Lantern Energy economy, dimming-for-stealth trade-off, context-only HUD, and compact 3-zone atmospheric level.</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+</body>
+</html>

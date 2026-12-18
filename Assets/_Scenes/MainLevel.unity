@@ -15952,6 +15952,7 @@ GameObject:
   m_Component:
   - component: {fileID: 631595048}
   - component: {fileID: 631595049}
+  - component: {fileID: 631595050}
   m_Layer: 0
   m_Name: Z2_EnergyCrystal_2
   m_TagString: Untagged
@@ -15994,6 +15995,27 @@ MonoBehaviour:
   SpeedX: 0
   SpeedY: 0.25
   SpeedZ: 0
+--- !u!65 &631595050
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 631595047}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2, y: 2.5, z: 2}
+  m_Center: {x: 0, y: 1, z: 0}
 --- !u!1 &641902999
 GameObject:
   m_ObjectHideFlags: 0
@@ -18090,7 +18112,7 @@ GameObject:
   - component: {fileID: 720978352}
   m_Layer: 0
   m_Name: Z1_EnergyCrystal_1
-  m_TagString: Untagged
+  m_TagString: EnergyCrystal
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -18105,7 +18127,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.08282785, y: 0.3736123, z: 0.19996412, w: 0.90198}
   m_LocalPosition: {x: -6.5, y: 1.2, z: 10.5}
-  m_LocalScale: {x: 0.5, y: 0.8, z: 0.5}
+  m_LocalScale: {x: 0.8, y: 0.8, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 330758427}
@@ -18126,7 +18148,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -35341,9 +35363,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1345760096}
+  - component: {fileID: 1345760097}
   m_Layer: 0
   m_Name: Z3_EnergyCrystal_1
-  m_TagString: Untagged
+  m_TagString: EnergyCrystal
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -35368,6 +35391,27 @@ Transform:
   - {fileID: 631412263}
   m_Father: {fileID: 682323258}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &1345760097
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1345760095}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2, y: 2.5, z: 2}
+  m_Center: {x: 0, y: 1, z: 0}
 --- !u!1 &1360710299
 GameObject:
   m_ObjectHideFlags: 0
@@ -41655,9 +41699,10 @@ GameObject:
   m_Component:
   - component: {fileID: 1600934120}
   - component: {fileID: 1600934121}
+  - component: {fileID: 1600934122}
   m_Layer: 0
   m_Name: Z2_EnergyCrystal_1
-  m_TagString: Untagged
+  m_TagString: EnergyCrystal
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -41697,6 +41742,27 @@ MonoBehaviour:
   SpeedX: 0
   SpeedY: 0.25
   SpeedZ: 0
+--- !u!65 &1600934122
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1600934119}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2, y: 2.5, z: 2}
+  m_Center: {x: 0, y: 1, z: 0}
 --- !u!1 &1603644857
 GameObject:
   m_ObjectHideFlags: 0
@@ -57343,6 +57409,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2144841494}
+  - component: {fileID: 2144841495}
   m_Layer: 0
   m_Name: Z3_EnergyCrystal_2
   m_TagString: Untagged
@@ -57370,6 +57437,27 @@ Transform:
   - {fileID: 1457625553}
   m_Father: {fileID: 682323258}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &2144841495
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2144841493}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2, y: 2.5, z: 2}
+  m_Center: {x: 0, y: 1, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
